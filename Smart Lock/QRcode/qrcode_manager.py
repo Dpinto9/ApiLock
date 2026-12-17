@@ -5,7 +5,7 @@ from Firebase.firebase_crud import base_ref, registar_log
 
 class QRCodeManager:
     def __init__(self):
-        self.temp_dir = "static/temp_qr"
+        self.temp_dir = "Static/temp_qr"
         self.current_qr = None
         if not os.path.exists(self.temp_dir):
             os.makedirs(self.temp_dir)

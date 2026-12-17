@@ -101,10 +101,12 @@ def ler_configuracoes():
 
 
 def ler_qrcode(qr_code):
-    """Read QR code data from Firebase"""
+    """True only if the QR code exists, is valid and has not expired"""
     try:
         qr_data = base_ref.child('qrcodes').child(qr_code).get()
-        return qr_data is not None  # Return True if QR exists, False otherwise
+        if not qr_data or not qr_data.get('is_valid', False):
+            return False
+        return datetime.now() <= datetime.fromisoformat(qr_data['expires_at'])
     except Exception as e:
         print(f"Error reading QR code: {str(e)}")
         return False

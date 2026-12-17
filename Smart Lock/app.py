@@ -8,7 +8,8 @@ import Firebase.firebase_crud as db
 import os
 from flask_wtf.csrf import CSRFProtect
 
-app = Flask(__name__)
+# The folder names start with a capital letter, which matters on Linux (Google Cloud)
+app = Flask(__name__, static_folder='Static', static_url_path='/static', template_folder='Templates')
 app.secret_key = SECRET_KEY
 csrf = CSRFProtect(app)
 
